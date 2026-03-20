@@ -314,6 +314,8 @@ class EmotionController:
         value: float,
         trigger: EmotionTrigger = EmotionTrigger.NEUTRAL,
     ) -> float:
+        if dimension not in self.EMOTION_DIMENSIONS:
+            return 0.5
         clamped = max(0.0, min(1.0, value))
         self._current_vector.set_value(dimension, clamped)
         self._current_state = self._create_state(trigger)

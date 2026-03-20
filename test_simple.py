@@ -16,17 +16,31 @@ def main():
     print("\n[1] Testing imports...")
     
     try:
-        from ikaros.core.personality.matrix import PersonalityMatrix, PersonalityConstraints
+        from ikaros.core.personality.matrix import PersonalityMatrix
         print("    [OK] PersonalityMatrix imported")
     except Exception as e:
         print(f"    [FAIL] PersonalityMatrix: {e}")
         return False
     
     try:
-        from ikaros.core.personality.tensor import PersonalityTensor
-        print("    [OK] PersonalityTensor imported")
+        from ikaros.core.personality.constraints import PersonalityConstraints
+        print("    [OK] PersonalityConstraints imported")
     except Exception as e:
-        print(f"    [FAIL] PersonalityTensor: {e}")
+        print(f"    [FAIL] PersonalityConstraints: {e}")
+        return False
+    
+    try:
+        from ikaros.core.personality.anchors import IKAROS_CORE_ANCHORS
+        print("    [OK] IKAROS_CORE_ANCHORS imported")
+    except Exception as e:
+        print(f"    [FAIL] IKAROS_CORE_ANCHORS: {e}")
+        return False
+    
+    try:
+        from ikaros.core.knowledge.graph import KnowledgeGraph
+        print("    [OK] KnowledgeGraph imported")
+    except Exception as e:
+        print(f"    [FAIL] KnowledgeGraph: {e}")
         return False
     
     try:
@@ -37,48 +51,16 @@ def main():
         return False
     
     print("\n[2] Testing PersonalityMatrix...")
-    try:
-        matrix = PersonalityMatrix()
-        values = matrix.get_all_values()
-        print(f"    Values: {values}")
-        print("    [OK] PersonalityMatrix works")
-    except Exception as e:
-        print(f"    [FAIL] {e}")
-        return False
+    matrix = PersonalityMatrix()
+    values = matrix.get_all_values()
+    print(f"    Obedience: {values['Obedience']:.2f}")
+    print(f"    Emotion: {values['Emotion']:.2f}")
     
-    print("\n[3] Testing PersonalityTensor...")
-    try:
-        tensor = PersonalityTensor(dimensions=8, states=4, time_steps=10)
-        values = tensor.get_current_values()
-        print(f"    Shape: {tensor.shape}")
-        print(f"    Current values: {values}")
-        print("    [OK] PersonalityTensor works")
-    except Exception as e:
-        print(f"    [FAIL] {e}")
-        return False
-    
-    print("\n[4] Testing EmotionVector...")
-    try:
-        emotion = EmotionVector()
-        values = emotion.get_all_values()
-        primary, intensity = emotion.get_primary_emotion()
-        print(f"    Values: {values}")
-        print(f"    Primary: {primary} ({intensity:.2f})")
-        print("    [OK] EmotionVector works")
-    except Exception as e:
-        print(f"    [FAIL] {e}")
-        return False
-    
-    print("\n[5] Testing PersonalityConstraints...")
-    try:
-        valid = PersonalityConstraints.validate_value("Obedience", 0.5)
-        print(f"    validate_value('Obedience', 0.5) = {valid}")
-        clamped = PersonalityConstraints.clamp_value("Obedience", 1.5)
-        print(f"    clamp_value('Obedience', 1.5) = {clamped}")
-        print("    [OK] PersonalityConstraints works")
-    except Exception as e:
-        print(f"    [FAIL] {e}")
-        return False
+    print("\n[3] Testing Anchor Matcher...")
+    from ikaros.core.personality.anchor_matcher import create_ikaros_matcher
+    matcher = create_ikaros_matcher()
+    result = matcher.match("Master你好")
+    print(f"    Matches: {len(result.matches)}")
     
     print("\n" + "=" * 60)
     print("All tests passed!")

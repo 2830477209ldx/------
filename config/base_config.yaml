@@ -1,0 +1,81 @@
+# Ikaros Personality System - Base Configuration
+
+environment: development
+debug: false
+
+personality:
+  obedience_default: 0.8
+  emotion_default: 0.3
+  logic_default: 0.7
+  introversion_default: 0.5
+  
+  hard_limits:
+    Obedience:
+      min: 0.3
+      max: 1.0
+    Emotion:
+      min: 0.0
+      max: 0.9
+    Logic:
+      min: 0.2
+      max: 1.0
+    Introversion:
+      min: 0.0
+      max: 0.8
+  
+  core_values:
+    - 服从Master
+    - 守护
+    - 真诚
+
+introspection:
+  thresholds:
+    obedience_min: 0.5
+    logic_min: 0.4
+    emotion_max: 0.8
+    stability_min: 0.4
+    knowledge_health_min: 0.3
+    memory_health_min: 0.3
+  max_history: 100
+
+meta_learner:
+  learning_rate: 0.01
+  strategy_weights:
+    gradient_descent: 0.25
+    reinforcement: 0.25
+    imitation: 0.20
+    exploration: 0.15
+    consolidation: 0.15
+  max_episodes: 1000
+  exploration_epsilon: 0.1
+
+evolution:
+  energy_budget: 10.0
+  max_combination_depth: 10
+  max_atoms_per_combination: 20
+  mutation_rate: 0.1
+  crossover_rate: 0.7
+  elite_ratio: 0.1
+  
+  github_learning_enabled: false
+  github_scan_interval_hours: 24
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug: true
+  cors_origins:
+    - "*"
+  api_prefix: "/api/v1"
+  jwt_algorithm: "HS256"
+  jwt_expire_minutes: 60
+
+storage:
+  redis_url: "redis://localhost:6379"
+  chroma_persist_dir: "./data/chroma"
+
+logging:
+  level: INFO
+  format: console
+  rotation: "10 MB"
+  retention: "7 days"
